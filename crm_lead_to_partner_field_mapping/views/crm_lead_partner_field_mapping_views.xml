@@ -10,6 +10,10 @@
                 <field name="lead_field_id" options="{'no_create': True}" />
                 <field name="partner_field_id" options="{'no_create': True}" />
                 <field name="apply_to" />
+                <field
+                    name="existing_partner_policy"
+                    invisible="apply_to == 'invoice'"
+                />
                 <field name="active" widget="boolean_toggle" />
             </tree>
         </field>
@@ -47,7 +51,8 @@
                 Map a lead field to a partner field
             </p>
             <p>
-                The mapped values are copied to the partner created from a lead.
+                The mapped values are copied to the partner created from a lead,
+                or to the lead's existing customer with Save Info to Contact.
             </p>
         </field>
     </record>
