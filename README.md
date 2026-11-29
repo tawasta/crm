@@ -26,7 +26,7 @@ addon | version | maintainers | summary
 [crm_lead_membership_application_fields](crm_lead_membership_application_fields/) | 17.0.1.2.0 |  | Adds generic fields to be used when website form responses are used for gathering applications for membership.
 [crm_lead_membership_application_fields_subscription_ref](crm_lead_membership_application_fields_subscription_ref/) | 17.0.1.0.0 |  | Pass a customer reference from the lead to the quotation and its subscription
 [crm_lead_new_customer](crm_lead_new_customer/) | 17.0.1.0.0 |  | New customer boolean toggle for CRM lead
-[crm_lead_to_partner_field_mapping](crm_lead_to_partner_field_mapping/) | 17.0.1.0.0 |  | Copy configured lead fields to the partner created from the lead
+[crm_lead_to_partner_field_mapping](crm_lead_to_partner_field_mapping/) | 17.0.1.1.0 |  | Copy configured lead fields to a new or existing customer
 [crm_lead_to_sale_fiscal_position](crm_lead_to_sale_fiscal_position/) | 17.0.1.0.0 |  | Convert opportunities to sales sets fiscal position based on partner
 [crm_lead_to_sale_transfer_attachments](crm_lead_to_sale_transfer_attachments/) | 17.0.1.0.0 |  | Converting opportunities to sales copies related attachments
 [crm_lead_tree_activity_date_deadline_as_date](crm_lead_tree_activity_date_deadline_as_date/) | 17.0.1.0.0 |  | Show activity date deadline as date in lead tree view
@@ -35,5 +35,6 @@ addon | version | maintainers | summary
 [crm_sharepoint_link](crm_sharepoint_link/) | 17.0.1.0.0 |  | CRM SharePoint Link
 [crm_teams_as_first_menuitem](crm_teams_as_first_menuitem/) | 17.0.1.0.0 |  | Open 'Teams' view when CRM menu is opened
 [website_crm_contactus_chatter_note](website_crm_contactus_chatter_note/) | 17.0.1.0.0 |  | Post a light-layout chatter note on website-originated leads
+[website_crm_lead_portal_user_partner](website_crm_lead_portal_user_partner/) | 17.0.1.0.0 |  | Link a website form lead to the signed-in portal user's partner
 
 [//]: # (end addons)
