@@ -54,9 +54,21 @@ class CrmLeadPartnerFieldMapping(models.Model):
         ],
         required=True,
         default="both",
-        help="Which partner created from the lead gets the value: "
-        "the company, the contact person or both, or an invoice address "
-        "created under the customer.",
+        help="Which partner gets the value: the company, the contact person "
+        "or both, or an invoice address created under the customer.",
+    )
+    existing_partner_policy = fields.Selection(
+        selection=[
+            ("skip", "Don't Update"),
+            ("fill_empty", "Fill Empty Fields"),
+            ("overwrite", "Overwrite"),
+        ],
+        string="Existing Partners",
+        required=True,
+        default="fill_empty",
+        help="How the lead's Save Info to Contact button writes the value to a "
+        "partner that already exists. Invoice addresses that already exist are "
+        "never changed.",
     )
 
     @api.depends(
@@ -91,12 +103,18 @@ class CrmLeadPartnerFieldMapping(models.Model):
     @api.model
     @tools.ormcache()
     def _get_active_mappings(self):
-        """Return (lead field, partner field, apply to) name tuples"""
+        """Return (lead field, partner field, apply to, existing partner
+        policy) tuples"""
         # sudo: the cached result is shared by all users, and it only holds
         # field names configured by a sales manager
         mappings = self.sudo().search([])
         return tuple(
-            (m.lead_field_id.name, m.partner_field_id.name, m.apply_to)
+            (
+                m.lead_field_id.name,
+                m.partner_field_id.name,
+                m.apply_to,
+                m.existing_partner_policy,
+            )
             for m in mappings
         )
 

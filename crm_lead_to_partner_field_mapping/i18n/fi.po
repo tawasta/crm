@@ -149,8 +149,13 @@ msgstr "Kentät %(lead_field)s ja %(partner_field)s ovat eri tyyppiä."
 
 #. module: crm_lead_to_partner_field_mapping
 #: model_terms:ir.actions.act_window,help:crm_lead_to_partner_field_mapping.crm_lead_partner_field_mapping_action
-msgid "The mapped values are copied to the partner created from a lead."
-msgstr "Kohdistetut arvot kopioidaan liidistä luotavalle kumppanille."
+msgid ""
+"The mapped values are copied to the partner created from a lead,\n"
+"                or to the lead's existing customer with Save Info to Contact."
+msgstr ""
+"Kohdistetut arvot kopioidaan liidistä luotavalle kumppanille,\n"
+"                tai Tallenna tiedot kontaktille -toiminnolla liidin olemassa "
+"olevalle asiakkaalle."
 
 #. module: crm_lead_to_partner_field_mapping
 #. odoo-python
@@ -167,8 +172,82 @@ msgstr "Kumppanin kentässä %(field)s ei ole arvoja: %(values)s"
 #. module: crm_lead_to_partner_field_mapping
 #: model:ir.model.fields,help:crm_lead_to_partner_field_mapping.field_crm_lead_partner_field_mapping__apply_to
 msgid ""
-"Which partner created from the lead gets the value: the company, the contact"
-" person or both, or an invoice address created under the customer."
+"Which partner gets the value: the company, the contact person or both, or an"
+" invoice address created under the customer."
 msgstr ""
-"Mikä liidistä luotava kumppani saa arvon: yritys, yhteyshenkilö tai "
-"molemmat, tai asiakkaan alle luotava laskutusosoite."
+"Mikä kumppani saa arvon: yritys, yhteyshenkilö tai molemmat, tai asiakkaan "
+"alle luotava laskutusosoite."
+
+#. module: crm_lead_to_partner_field_mapping
+#: model:ir.model.fields,field_description:crm_lead_to_partner_field_mapping.field_crm_lead_partner_field_mapping__existing_partner_policy
+msgid "Existing Partners"
+msgstr "Olemassa olevat kumppanit"
+
+#. module: crm_lead_to_partner_field_mapping
+#: model:ir.model.fields,help:crm_lead_to_partner_field_mapping.field_crm_lead_partner_field_mapping__existing_partner_policy
+msgid ""
+"How the lead's Save Info to Contact button writes the value to a partner "
+"that already exists. Invoice addresses that already exist are never changed."
+msgstr ""
+"Miten liidin Tallenna tiedot kontaktille -painike kirjoittaa arvon jo "
+"olemassa olevalle kumppanille. Olemassa olevia laskutusosoitteita ei koskaan "
+"muuteta."
+
+#. module: crm_lead_to_partner_field_mapping
+#: model:ir.model.fields.selection,name:crm_lead_to_partner_field_mapping.selection__crm_lead_partner_field_mapping__existing_partner_policy__skip
+msgid "Don't Update"
+msgstr "Älä päivitä"
+
+#. module: crm_lead_to_partner_field_mapping
+#: model:ir.model.fields.selection,name:crm_lead_to_partner_field_mapping.selection__crm_lead_partner_field_mapping__existing_partner_policy__fill_empty
+msgid "Fill Empty Fields"
+msgstr "Täytä tyhjät kentät"
+
+#. module: crm_lead_to_partner_field_mapping
+#: model:ir.model.fields.selection,name:crm_lead_to_partner_field_mapping.selection__crm_lead_partner_field_mapping__existing_partner_policy__overwrite
+msgid "Overwrite"
+msgstr "Korvaa"
+
+#. module: crm_lead_to_partner_field_mapping
+#: model_terms:ir.ui.view,arch_db:crm_lead_to_partner_field_mapping.crm_lead_view_form
+msgid "Save Info to Contact"
+msgstr "Tallenna tiedot kontaktille"
+
+#. module: crm_lead_to_partner_field_mapping
+#: model_terms:ir.ui.view,arch_db:crm_lead_to_partner_field_mapping.crm_lead_view_form
+msgid "Copy the lead's info to the contact card?"
+msgstr "Kopioidaanko liidin tiedot kontaktikortille?"
+
+#. module: crm_lead_to_partner_field_mapping
+#. odoo-python
+#: code:addons/crm_lead_to_partner_field_mapping/models/crm_lead.py:0
+msgid "Set a customer on the lead to update it."
+msgstr "Valitse liidille asiakas, jotta sen voi päivittää."
+
+#. module: crm_lead_to_partner_field_mapping
+#. odoo-python
+#: code:addons/crm_lead_to_partner_field_mapping/models/crm_lead.py:0
+msgid ""
+"The lead's customer is an address. Set the person or company as the "
+"customer to update it."
+msgstr ""
+"Liidin asiakas on osoite. Valitse asiakkaaksi henkilö tai yritys, jotta sen "
+"voi päivittää."
+
+#. module: crm_lead_to_partner_field_mapping
+#. odoo-python
+#: code:addons/crm_lead_to_partner_field_mapping/models/crm_lead.py:0
+msgid "Save Info to Contact: the contact already has the lead's values."
+msgstr "Tallenna tiedot kontaktille: kontaktilla on jo liidin arvot."
+
+#. module: crm_lead_to_partner_field_mapping
+#. odoo-python
+#: code:addons/crm_lead_to_partner_field_mapping/models/crm_lead.py:0
+msgid "Customer updated from the lead:"
+msgstr "Asiakkaan tiedot päivitetty liidistä:"
+
+#. module: crm_lead_to_partner_field_mapping
+#. odoo-python
+#: code:addons/crm_lead_to_partner_field_mapping/models/crm_lead.py:0
+msgid "%(partner)s: %(fields)s"
+msgstr "%(partner)s: %(fields)s"
