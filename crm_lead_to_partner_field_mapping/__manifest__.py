@@ -20,8 +20,8 @@
 
 {
     "name": "CRM Lead: Configurable Field Mapping to Partner",
-    "summary": "Copy configured lead fields to the partner created from the lead",
-    "version": "17.0.1.0.0",
+    "summary": "Copy configured lead fields to a new or existing customer",
+    "version": "17.0.1.1.0",
     "category": "CRM",
     "website": "https://github.com/tawasta/crm",
     "author": "Futural",
@@ -32,5 +32,6 @@
     "data": [
         "security/ir.model.access.csv",
         "views/crm_lead_partner_field_mapping_views.xml",
+        "views/crm_lead_views.xml",
     ],
 }
