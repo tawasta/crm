@@ -12,6 +12,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [crm_customer_reply_status](crm_customer_reply_status/) | 19.0.1.0.0 |  | Marks CRM leads when a customer replies
+[crm_lead_chatter_to_sale_order](crm_lead_chatter_to_sale_order/) | 19.0.1.0.0 |  | Copy the opportunity's comments and notes to its sale orders
 
 
 Unported addons
