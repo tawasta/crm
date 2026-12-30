@@ -2,8 +2,9 @@ import re
 
 from odoo import Command, api, models
 
-# Images pasted into a message body are attachments shown in the body
-INLINE_ATTACHMENT_ID = re.compile(r'data-attachment-id="(\d+)"')
+# Images in a message body are attachments shown in the body. Images of incoming
+# emails have only the image URL, without the data attribute
+INLINE_ATTACHMENT_ID = re.compile(r'(?:data-attachment-id="|/web/image/)(\d+)')
 
 
 class SaleOrder(models.Model):
@@ -17,14 +18,14 @@ class SaleOrder(models.Model):
         return orders
 
     def _copy_lead_chatter(self):
-        """Copy the comments and log notes of each order's opportunity"""
+        """Copy the comments, log notes and incoming emails of each order's lead"""
         # Searched as the current user: messages the user can't read
         # are left out instead of blocking the order creation
         messages = self.env["mail.message"].search(
             [
                 ("model", "=", "crm.lead"),
                 ("res_id", "in", self.opportunity_id.ids),
-                ("message_type", "=", "comment"),
+                ("message_type", "in", ("comment", "email")),
             ],
             order="id",
         )
@@ -54,6 +55,10 @@ class SaleOrder(models.Model):
                 "starred_partner_ids": [],
                 # Recipients could read the copy without access to the order
                 "partner_ids": [],
+                # The email's other recipients would be suggested as recipients
+                # of the quotation
+                "incoming_email_to": False,
+                "incoming_email_cc": False,
                 "attachment_ids": [],
             }
         )
@@ -63,7 +68,17 @@ class SaleOrder(models.Model):
             # The copy must not be downloadable with the original's token
             "access_token": False,
         }
+        lead_create_subtype = self.env.ref("crm.mt_lead_create")
+        comment_subtype = self.env.ref("mail.mt_comment")
         for message, vals in zip(messages, vals_list, strict=True):
+            # The email that created the lead has the "Lead/Opportunity created"
+            # subtype, whose description would be shown on the order
+            if message.subtype_id == lead_create_subtype:
+                vals["subtype_id"] = comment_subtype.id
+            # Portal users with access to the order could read an internal email
+            # by its ID: core blocks that only for internal comments
+            if message.is_internal:
+                vals["message_type"] = "comment"
             # Own copies, so the order doesn't depend on the lead's attachments
             attachments = self._get_lead_message_attachments(message)
             vals["attachment_ids"] = [

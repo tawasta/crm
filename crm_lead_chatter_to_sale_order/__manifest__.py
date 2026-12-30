@@ -20,8 +20,9 @@
 
 {
     "name": "CRM Lead Chatter to Sale Order",
-    "summary": "Copy the opportunity's comments and notes to its sale orders",
-    "version": "19.0.1.0.0",
+    "summary": "Copy the opportunity's comments, notes and incoming emails to its "
+    "sale orders",
+    "version": "19.0.1.1.0",
     "category": "Sales",
     "website": "https://github.com/tawasta/crm",
     "author": "Futural",
